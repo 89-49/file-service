@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: file-service
+  config:
+    import: "optional:configserver:"
+  cloud:
+    config:
+      uri: "${SPRING_CLOUD_CONFIG_URI:http://34.50.50.170:13100}"
+      discovery:
+        enabled: "${SPRING_CLOUD_CONFIG_DISCOVERY_ENABLED:false}"
+  datasource:
+    url: "${DB_URL:jdbc:h2:mem:file_service;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}"
+    username: "${DB_USERNAME:sa}"
+    password: "${DB_PASSWORD:}"
+  jpa:
+    hibernate:
+      ddl-auto: "${DB_DDL_AUTO:create-drop}"
